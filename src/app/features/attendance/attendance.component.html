@@ -1,0 +1,18 @@
+<section class="feature-page" aria-labelledby="attendanceHeading">
+  <header class="feature-header">
+    <h1 id="attendanceHeading">{{ title }}</h1>
+    <p class="subtitle">EWMP Attendance module — enterprise reference implementation</p>
+  </header>
+
+  @defer (on viewport) {
+    <div class="feature-content">
+      <p>Lazy-loaded Attendance feature with signals, RxJS, and OnPush change detection.</p>
+    </div>
+  } @placeholder {
+    <p>Loading...</p>
+  } @loading (minimum 200ms) {
+    <p role="status">Loading attendance...</p>
+  } @error {
+    <p role="alert">Failed to load attendance module.</p>
+  }
+</section>

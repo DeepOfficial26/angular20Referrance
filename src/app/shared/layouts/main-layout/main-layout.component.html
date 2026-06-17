@@ -1,0 +1,74 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav #sidenav [mode]="isHandset() ? 'over' : 'side'" [opened]="!isHandset()" role="navigation" aria-label="Main navigation">
+    <div class="sidenav-header">
+      <h2>EWMP</h2>
+      <span class="version">v20</span>
+    </div>
+    <mat-nav-list>
+      @for (item of navItems; track item.route) {
+        @if (item.permission) {
+          <a mat-list-item *appHasPermission="item.permission" [routerLink]="item.route" routerLinkActive="active">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ translate(item.label) }}</span>
+          </a>
+        } @else {
+          <a mat-list-item [routerLink]="item.route" routerLinkActive="active">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ translate(item.label) }}</span>
+          </a>
+        }
+      }
+      <mat-divider />
+      @for (item of adminItems; track item.route) {
+        <a mat-list-item *appIfRole="item.roles!" [routerLink]="item.route" routerLinkActive="active">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" role="banner">
+      <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-title">{{ translate('app.title') }}</span>
+      <span class="spacer"></span>
+
+      <button mat-icon-button [matMenuTriggerFor]="langMenu" aria-label="Change language">
+        <mat-icon>language</mat-icon>
+      </button>
+      <mat-menu #langMenu="matMenu">
+        @for (locale of locales; track locale) {
+          <button mat-menu-item (click)="setLocale(locale)">{{ locale | uppercase }}</button>
+        }
+      </mat-menu>
+
+      <button mat-icon-button (click)="toggleTheme()" aria-label="Toggle theme">
+        <mat-icon>brightness_6</mat-icon>
+      </button>
+
+      <a mat-icon-button routerLink="/notifications" aria-label="Notifications">
+        <mat-icon [matBadge]="notificationCount()" matBadgeColor="warn">notifications</mat-icon>
+      </a>
+
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        @if (user(); as u) {
+          <div class="user-info" mat-menu-item disabled>{{ u.username }} ({{ u.role }})</div>
+        }
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>{{ translate('auth.logout') }}</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <main class="main-content" role="main">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

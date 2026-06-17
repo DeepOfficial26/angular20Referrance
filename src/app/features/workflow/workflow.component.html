@@ -1,0 +1,18 @@
+<section class="feature-page" aria-labelledby="workflowHeading">
+  <header class="feature-header">
+    <h1 id="workflowHeading">{{ title }}</h1>
+    <p class="subtitle">EWMP Workflow module — enterprise reference implementation</p>
+  </header>
+
+  @defer (on viewport) {
+    <div class="feature-content">
+      <p>Lazy-loaded Workflow feature with signals, RxJS, and OnPush change detection.</p>
+    </div>
+  } @placeholder {
+    <p>Loading...</p>
+  } @loading (minimum 200ms) {
+    <p role="status">Loading workflow...</p>
+  } @error {
+    <p role="alert">Failed to load workflow module.</p>
+  }
+</section>

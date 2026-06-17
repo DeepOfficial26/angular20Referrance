@@ -1,0 +1,57 @@
+.dashboard {
+  padding: 1.5rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+
+  mat-icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    opacity: 0.8;
+  }
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.stat-label {
+  color: var(--ewmp-text-secondary);
+  font-size: 0.875rem;
+}
+
+.activity-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  time {
+    color: var(--ewmp-text-secondary);
+    font-size: 0.875rem;
+  }
+}
+
+.widgets-card {
+  margin-top: 1rem;
+}

@@ -1,0 +1,18 @@
+<section class="feature-page" aria-labelledby="departmentHeading">
+  <header class="feature-header">
+    <h1 id="departmentHeading">{{ title }}</h1>
+    <p class="subtitle">EWMP Departments module — enterprise reference implementation</p>
+  </header>
+
+  @defer (on viewport) {
+    <div class="feature-content">
+      <p>Lazy-loaded Departments feature with signals, RxJS, and OnPush change detection.</p>
+    </div>
+  } @placeholder {
+    <p>Loading...</p>
+  } @loading (minimum 200ms) {
+    <p role="status">Loading departments...</p>
+  } @error {
+    <p role="alert">Failed to load departments module.</p>
+  }
+</section>

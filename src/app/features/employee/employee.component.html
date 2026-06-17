@@ -1,0 +1,51 @@
+<section class="feature-page" aria-labelledby="employeeHeading">
+  <header class="feature-header">
+    <h1 id="employeeHeading">Employees</h1>
+    <p class="subtitle">Signal store + NgRx Entity + Material Table + trackBy</p>
+  </header>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search employees</mat-label>
+    <input matInput (input)="onSearch($event)" placeholder="Name or email" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  @if (employeeStore.employeesResource.isLoading()) {
+    <p>Loading...</p>
+  } @else {
+    <div class="table-container">
+      <table mat-table [dataSource]="employeeStore.paginatedEmployees()" class="employee-table">
+        <ng-container matColumnDef="employeeCode">
+          <th mat-header-cell *matHeaderCellDef>Code</th>
+          <td mat-cell *matCellDef="let row" appHighlight>{{ row.employeeCode }}</td>
+        </ng-container>
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.firstName }} {{ row.lastName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let row">{{ row.email | truncate: 30 }}</td>
+        </ng-container>
+        <ng-container matColumnDef="designation">
+          <th mat-header-cell *matHeaderCellDef>Designation</th>
+          <td mat-cell *matCellDef="let row">{{ row.designation }}</td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            @switch (row.status) {
+              @case ('active') { <span class="badge active">Active</span> }
+              @case ('inactive') { <span class="badge inactive">Inactive</span> }
+              @default { <span class="badge">{{ row.status }}</span> }
+            }
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackByEmployeeId"></tr>
+      </table>
+    </div>
+
+    <p class="total-count">Showing {{ employeeStore.paginatedEmployees().length }} of {{ employeeStore.totalCount() }}</p>
+  }
+</section>

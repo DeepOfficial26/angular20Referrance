@@ -1,0 +1,14 @@
+.feature-page { padding: 1.5rem; }
+.feature-header { margin-bottom: 1rem; }
+.subtitle { color: var(--ewmp-text-secondary); }
+.search-field { width: 100%; max-width: 400px; margin-bottom: 1rem; }
+.employee-viewport { height: 500px; }
+.employee-table { width: 100%; }
+.total-count { margin-top: 1rem; color: var(--ewmp-text-secondary); }
+.badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  &.active { background: #e8f5e9; color: #2e7d32; }
+  &.inactive { background: #ffebee; color: #c62828; }
+}

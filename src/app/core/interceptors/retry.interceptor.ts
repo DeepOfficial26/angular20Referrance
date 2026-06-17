@@ -1,0 +1,20 @@
+import { HttpInterceptorFn } from '@angular/common/http';
+import { retry, timer } from 'rxjs';
+
+export const retryInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.method !== 'GET') {
+    return next(req);
+  }
+
+  return next(req).pipe(
+    retry({
+      count: 3,
+      delay: (error, retryCount) => {
+        if (error.status >= 400 && error.status < 500) {
+          throw error;
+        }
+        return timer(retryCount * 1000);
+      },
+    }),
+  );
+};

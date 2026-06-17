@@ -1,0 +1,18 @@
+<section class="feature-page" aria-labelledby="reportsHeading">
+  <header class="feature-header">
+    <h1 id="reportsHeading">{{ title }}</h1>
+    <p class="subtitle">EWMP Reports module — enterprise reference implementation</p>
+  </header>
+
+  @defer (on viewport) {
+    <div class="feature-content">
+      <p>Lazy-loaded Reports feature with signals, RxJS, and OnPush change detection.</p>
+    </div>
+  } @placeholder {
+    <p>Loading...</p>
+  } @loading (minimum 200ms) {
+    <p role="status">Loading reports...</p>
+  } @error {
+    <p role="alert">Failed to load reports module.</p>
+  }
+</section>
