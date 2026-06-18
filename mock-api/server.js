@@ -1,6 +1,7 @@
 const jsonServer = require('json-server');
 const fs = require('fs');
 const path = require('path');
+const customMiddleware = require('./middleware');
 
 const server = jsonServer.create();
 const router = jsonServer.router(path.join(__dirname, 'db.json'));
@@ -9,6 +10,7 @@ const db = JSON.parse(fs.readFileSync(path.join(__dirname, 'db.json'), 'utf-8'))
 
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
+server.use(customMiddleware);
 
 // Simulated JWT auth
 server.post('/auth/login', (req, res) => {

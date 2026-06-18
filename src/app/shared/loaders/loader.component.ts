@@ -1,15 +1,16 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { LoaderService } from '../../core/services/loader.service';
 
 @Component({
   selector: 'app-loader',
   standalone: true,
   imports: [MatProgressSpinnerModule],
   template: `
-    @if (visible()) {
+    @if (loader.isLoading()) {
       <div class="loader-overlay" role="status" aria-live="polite" aria-label="Loading">
         <mat-spinner diameter="48" />
-        <span>{{ message() }}</span>
+        <span>Loading...</span>
       </div>
     }
   `,
@@ -29,15 +30,5 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoaderComponent {
-  readonly visible = signal(false);
-  readonly message = signal('Loading...');
-
-  show(message = 'Loading...'): void {
-    this.message.set(message);
-    this.visible.set(true);
-  }
-
-  hide(): void {
-    this.visible.set(false);
-  }
+  readonly loader = inject(LoaderService);
 }

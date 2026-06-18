@@ -1,51 +1,51 @@
-<section class="feature-page" aria-labelledby="employeeHeading">
-  <header class="feature-header">
-    <h1 id="employeeHeading">Employees</h1>
-    <p class="subtitle">Signal store + NgRx Entity + Material Table + trackBy</p>
+<section class="employee-page" aria-labelledby="employeeHeading">
+  <header class="page-header">
+    <div>
+      <h1 id="employeeHeading">Employees</h1>
+      <p class="subtitle">Full CRUD reference — search, sort, pagination, bulk actions, export</p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button (click)="exportSelected([])">
+        <mat-icon>download</mat-icon> Export All
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        *appHasPermission="'employees:write'"
+        (click)="openCreateDialog()"
+      >
+        <mat-icon>add</mat-icon> Add Employee
+      </button>
+    </div>
   </header>
 
   <mat-form-field appearance="outline" class="search-field">
     <mat-label>Search employees</mat-label>
-    <input matInput (input)="onSearch($event)" placeholder="Name or email" />
+    <input matInput [formControl]="searchControl" placeholder="Name, email, or code" />
     <mat-icon matSuffix>search</mat-icon>
   </mat-form-field>
 
-  @if (employeeStore.employeesResource.isLoading()) {
-    <p>Loading...</p>
+  @if (loading()) {
+    <p role="status" class="loading-text">Loading employees...</p>
+  } @else if (error()) {
+    <p role="alert" class="error-text">{{ error() }}</p>
+  } @else if (isEmpty()) {
+    <app-empty-state
+      icon="people_outline"
+      title="No employees found"
+      message="Get started by adding your first employee."
+      actionLabel="Add Employee"
+      (action)="openCreateDialog()"
+    />
   } @else {
-    <div class="table-container">
-      <table mat-table [dataSource]="employeeStore.paginatedEmployees()" class="employee-table">
-        <ng-container matColumnDef="employeeCode">
-          <th mat-header-cell *matHeaderCellDef>Code</th>
-          <td mat-cell *matCellDef="let row" appHighlight>{{ row.employeeCode }}</td>
-        </ng-container>
-        <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef>Name</th>
-          <td mat-cell *matCellDef="let row">{{ row.firstName }} {{ row.lastName }}</td>
-        </ng-container>
-        <ng-container matColumnDef="email">
-          <th mat-header-cell *matHeaderCellDef>Email</th>
-          <td mat-cell *matCellDef="let row">{{ row.email | truncate: 30 }}</td>
-        </ng-container>
-        <ng-container matColumnDef="designation">
-          <th mat-header-cell *matHeaderCellDef>Designation</th>
-          <td mat-cell *matCellDef="let row">{{ row.designation }}</td>
-        </ng-container>
-        <ng-container matColumnDef="status">
-          <th mat-header-cell *matHeaderCellDef>Status</th>
-          <td mat-cell *matCellDef="let row">
-            @switch (row.status) {
-              @case ('active') { <span class="badge active">Active</span> }
-              @case ('inactive') { <span class="badge inactive">Inactive</span> }
-              @default { <span class="badge">{{ row.status }}</span> }
-            }
-          </td>
-        </ng-container>
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackByEmployeeId"></tr>
-      </table>
-    </div>
-
-    <p class="total-count">Showing {{ employeeStore.paginatedEmployees().length }} of {{ employeeStore.totalCount() }}</p>
+    <app-data-table
+      [columns]="columns"
+      [data]="employees()"
+      [pageSize]="25"
+      (edit)="openEditDialog($event)"
+      (delete)="deleteEmployee($event)"
+      (bulkDelete)="bulkDelete($event)"
+      (export)="exportSelected($event)"
+    />
   }
 </section>

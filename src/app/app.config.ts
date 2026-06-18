@@ -11,6 +11,8 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { cacheInterceptor } from './core/interceptors/cache.interceptor';
 import { retryInterceptor } from './core/interceptors/retry.interceptor';
+import { loggingInterceptor } from './core/interceptors/logging.interceptor';
+import { loaderInterceptor } from './core/interceptors/loader.interceptor';
 import { APP_CONFIG, API_BASE_URL_TOKEN } from './core/tokens/injection.tokens';
 import { defaultAppConfig } from './core/config/app.config';
 import { employeeReducer, employeeFeatureKey } from './core/state/ngrx/employee.reducer';
@@ -23,7 +25,14 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withPreloading(PreloadAllModules), withViewTransitions()),
     provideHttpClient(
       withFetch(),
-      withInterceptors([authInterceptor, retryInterceptor, cacheInterceptor, errorInterceptor]),
+      withInterceptors([
+        loaderInterceptor,
+        loggingInterceptor,
+        authInterceptor,
+        retryInterceptor,
+        cacheInterceptor,
+        errorInterceptor,
+      ]),
     ),
     provideClientHydration(withEventReplay()),
     provideAnimationsAsync(),
